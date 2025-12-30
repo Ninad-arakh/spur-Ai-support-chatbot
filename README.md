@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🚀 Spur AI Support Chatbot
 
-## Getting Started
+A lightweight AI-powered customer support chat application built as part of the **Spur Founding Engineer Take-Home Assignment**.  
+The project demonstrates a real-world chat workflow using **Next.js**, **MongoDB**, and **Google Gemini 2.5 Flash**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🔗 Live Demo
+
+👉 **Live App:** https://spur-ai-support-chatbot.vercel.app/  
+👉 **GitHub Repo:** https://github.com/Ninad-arakh/spur-Ai-support-chatbot  
+
+---
+
+## ✨ Features
+
+- 💬 Real-time AI chat experience  
+- 🧠 Powered by **Google Gemini 2.5 Flash**
+- 💾 Persistent chat history using MongoDB  
+- ⚡ Streaming AI responses (typing effect)  
+- 🧩 Clean and modular architecture  
+- 🧠 Context-aware replies using system prompts  
+- 🧼 Simple, clean UI focused on usability  
+
+---
+
+## 🧱 Tech Stack
+
+| Layer | Technology |
+|------|----------|
+| Frontend | Next.js (App Router), React |
+| Backend | Next.js API Routes |
+| Database | MongoDB |
+| AI Model | Google Gemini 2.5 Flash |
+| Styling | Tailwind CSS |
+| Hosting | Vercel |
+
+---
+
+## 🧠 How It Works
+
+1. User enters a message in the chat UI  
+2. Message is sent to the backend API  
+3. Message is stored in MongoDB  
+4. Context + message is sent to Gemini  
+5. AI response is streamed back to the client  
+6. Conversation persists across refreshes  
+
+---
+
+## 📁 Project Structure
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+/app
+├── api/
+│ ├── chat/
+│ │ ├── send/route.js
+├── chat/
+│ └── page.js
+/lib
+├── db.js
+├── gemini.js
+├── prompt.js
+/models
+├── Conversation.js
+├── Message.js
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Environment Variables
 
-## Learn More
+Create a `.env.local` file in the root directory:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+MONGODB_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_google_gemini_api_key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+▶️ Running Locally
+```
+git clone https://github.com/Ninad-arakh/spur-Ai-support-chatbot
+cd spur-ai-support-chatbot
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Then open:
+👉 http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+🧠 Prompt Design
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The assistant is guided using a system prompt that defines:
+
+Role: Customer support assistant
+
+Tone: Helpful, polite, concise
+
+Knowledge: Shipping, returns, order help
+
+Behavior: No hallucinations, clear answers
+
+This ensures consistent and reliable responses.
+
+🛡️ Error Handling
+
+Empty messages are blocked
+
+API failures are handled gracefully
+
+Invalid input does not crash the app
+
+Safe fallbacks for model failures
+
+🧪 What This Project Demonstrates
+
+✅ Full-stack engineering skills
+✅ Real-world LLM integration
+✅ Clean API architecture
+✅ Thoughtful UX design
+✅ Production-ready structure
+
+🧭 Future Improvements
+
+User authentication & profiles
+
+Conversation history sidebar
+
+Rate limiting & abuse protection
+
+Admin dashboard
+
+Analytics & monitoring
+
+📬 Submission Notes
+
+This project was built as part of the Spur Founding Engineer Take-Home Assignment and demonstrates a complete, production-style AI support system.
